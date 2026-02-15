@@ -1,10 +1,12 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { IonicModule } from '@ionic/angular';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HomePage } from './home.page';
 
 import { HomePageRoutingModule } from './home-routing.module';
+import { InputComponent } from '../components/input/input.component';
+import { CardComponent } from '../components/card/card.component';
 
 
 @NgModule({
@@ -12,6 +14,9 @@ import { HomePageRoutingModule } from './home-routing.module';
     CommonModule,
     FormsModule,
     IonicModule,
+    ReactiveFormsModule,
+    InputComponent,
+    CardComponent,
     HomePageRoutingModule
   ],
   declarations: [HomePage]

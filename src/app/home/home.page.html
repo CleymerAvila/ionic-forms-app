@@ -1,20 +1,89 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-header> </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <ion-card>
+    <ion-card-content>
+      <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+        <ion-grid>
+          <ion-row>
+            <ion-col>
+              <app-input
+                formControlName="name"
+                ngDefaultControl
+                labelPlacement="floating"
+                placeholder="Name"
+                label="Name"
+              />
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <app-input
+                formControlName="lastName"
+                ngDefaultControl
+                labelPlacement="floating"
+                placeholder="lastName"
+                label="Last Name"
+              />
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <app-input
+                formControlName="email"
+                ngDefaultControl
+                labelPlacement="floating"
+                placeholder="Email"
+                label="Email"
+              />
+            </ion-col>
+          </ion-row>
+          <div *ngIf="this.userForm.contains('password')" >
+            <ion-row>
+              <ion-col>
+                <app-input
+                  formControlName="password"
+                  ngDefaultControl
+                  labelPlacement="floating"
+                  placeholder="**********"
+                  label="Password"
+                />
+              </ion-col>
+            </ion-row>
+          </div>
+        </ion-grid>
+        <ion-grid>
+          <ion-row class="ion-justify-content-between">
+            <ion-col>
+              <ion-button type="submit" [disabled]="!userForm.valid" size="medium"
+                >{{ isUpdating ? 'Actualizar' : 'Registrar' }} </ion-button
+              >
+            </ion-col>
+            <ion-col>
+              <div *ngIf="isUpdating">
+                <ion-button (click)="cancelEditForm()" type="button" size="medium" color="medium">Cancelar</ion-button>
+              </div>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </form>
+    </ion-card-content>
+  </ion-card>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+  <br />
+  <br />
+  @if(!users().length){
+    <ion-label class="ion-padding">No hay usuarios registrados</ion-label>
+  } @else {
+    <ion-label class="ion-padding"> Lista de Usuarios registrados</ion-label>
+    @for(user of users(); track user.id){
+      <app-card
+        [user]="user"
+        (editUser)="displayUpdateForm(user)"
+        (deleteUser)="showDeleteAlert(user.id)"
+        [title]="user.name"
+        [subtitle]="user.lastName"
+        [description]="user.email"
+      />
+  } }
 </ion-content>

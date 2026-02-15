@@ -1,0 +1,31 @@
+<ion-card>
+  <ion-card-header>
+    <ion-grid [fixed]="true">
+      <ion-row class="ion-justify-content-between">
+        <ion-col size="10">
+          <ion-icon name="person-outline" size="small" ></ion-icon>
+        </ion-col>
+        <ion-col class="ion-justify-content-end">
+          <ion-icon (click)="editUser.emit(user)" name="create-outline" size="small"></ion-icon>
+          <ion-icon (click)="deleteUser.emit(user.id)" name="trash-outline" size="small"></ion-icon>
+        </ion-col>
+      </ion-row>
+      <ion-row class="ion-justify-content-start">
+        <ion-col size="auto">
+          <ion-card-title>{{ title }} </ion-card-title>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col size="auto">
+          <ion-card-subtitle> {{ subtitle }} </ion-card-subtitle>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        {{ description }}
+      </ion-row>
+    </ion-grid>
+
+  </ion-card-header>
+  <ion-card-content>
+  </ion-card-content>
+</ion-card>
